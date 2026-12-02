@@ -11,23 +11,93 @@ Weill Cornell Medicine
 
 ## Installation
 
-git clone https://github.com/xuke-22/PhenoView.git
+### 1. Download PhenoView
 
-cd PhenoView
+Open https://github.com/xuke-22/PhenoView in your browser. The application source code is available in `phenoview.py`.
 
-pip install -r requirements.txt
+To download the application, click the green **Code** button and select **Download ZIP**. Extract the ZIP file to a folder on your computer. Keep `phenoview.py`, `phenoview_logo.png`, and `requirements.txt` in the same folder.
+
+You do not need a GitHub account or Git to download and run PhenoView.
+
+### 2. Install Python
+
+PhenoView was tested with Python 3.13. Download the appropriate installer from https://www.python.org/downloads/ and follow the installation instructions.
+
+On Windows, tick the **Add Python to PATH** checkbox in the installer before starting the installation.
+
+### 3. Open the application folder in a terminal
+
+On Windows, open the extracted folder in File Explorer, right-click an empty area, and select **Open in Terminal**.
+
+On macOS, open **Terminal** from Applications → Utilities. Type `cd` followed by a space, drag the extracted PhenoView folder into the Terminal window, and press Enter.
+
+The terminal should now be working in the folder containing `phenoview.py` and `requirements.txt`.
+
+### 4. Install Streamlit and the other required packages
+
+Run the commands for your operating system below. These commands create a separate Python environment for PhenoView and install Streamlit together with the other packages listed in `requirements.txt`.
+
+**Windows**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**macOS**
+
+```bash
+python3.13 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+```
+
+An internet connection is required for this installation step.
+
+For SVG export with Kaleido v1 must also be installed on the computer.
 
 ## Running PhenoView
 
-Navigate to the folder containing the application files and run:
-```bash
-streamlit run phenoview.py
+From the same application folder, run the command for your operating system.
+
+**Windows**
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run phenoview.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
-This will open a local browser window with the PhenoView interface.
 
-The application runs entirely locally.
+**macOS**
 
-No internet connection or cloud upload is required for routine use.
+```bash
+./.venv/bin/python -m streamlit run phenoview.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+Keep the terminal window open while using PhenoView. If the interface does not open automatically, enter `http://127.0.0.1:8501` in your browser.
+
+To try the application, use the CSV upload control to select `Test_dataset1.csv` from the downloaded folder. Select `Sample` as the sample ID column, `Genotype` as the group column, and `(none)` as the Condition column. You can also use the navigation menu to explore the data.
+
+### Stopping PhenoView
+
+Click the terminal window or tab where PhenoView is running. Hold down the **Control** key and press **C**. This is a keyboard shortcut; do not type “Ctrl+C” as text. On macOS, use **Control**, not **Command**.
+
+You can then close the browser tab.
+
+### Starting PhenoView again
+
+Open the application folder in a terminal as described in Step 3, then run the launch command for your operating system shown above.
+
+On macOS, this means opening Terminal, typing `cd` followed by a space, dragging the PhenoView application folder into the window, and pressing Enter. Then run:
+
+```bash
+./.venv/bin/python -m streamlit run phenoview.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+If you previously completed the installation in this folder, you do not need to create the environment or install the packages again.
+
+## Local data processing and privacy
+
+When PhenoView is started using the commands above, the application runs on your computer and accepts connections only from that computer. The browser interface connects to this local application.
+
+Selecting a CSV through the upload control transfers it from the browser to the PhenoView process on the same computer. The application code does not send the dataset to an external analysis service. The launch command also disables Streamlit usage-statistics collection. Once installation is complete, routine local analysis does not require an internet connection.
 
 ## Input Data Format
 
