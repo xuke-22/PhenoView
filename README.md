@@ -149,6 +149,19 @@ Main Python packages used:
 •	umap-learn
 •	pillow
 
+## Maintenance
+
+PhenoView is maintained through its GitHub repository.
+
+- Compatibility updates will be provided as needed when Python, Streamlit, or other dependencies change.
+- Bug reports and compatibility issues can be submitted through GitHub Issues.
+
+### Updating PhenoView
+
+1. Download the latest version from the GitHub repository.
+3. Update or reinstall the required packages.
+4. Restart PhenoView and verify that the example datasets can be loaded successfully.
+   
 ## Citation
 
 If you use **PhenoView** in your research, please cite:
